@@ -1,4 +1,4 @@
-﻿
+
 using static AdventureGame.Room;
 
 namespace AdventureGame;
@@ -10,6 +10,9 @@ public class Program
 	public const string QUIT = "QUIT";
 	public const string LOOK = "LOOK";
 	public const string GO = "GO";
+    public const string TAKE = "TAKE";
+    public const string DROP = "DROP";
+    public const string INVENTORY = "INVENTORY";
 
 	// Entry point: where the game begins.
 	public static void Main()
@@ -28,12 +31,20 @@ public class Program
 		entrance.Connect(EAST, gallery);
 		gallery.Connect(NORTH, archive);
 
+        // Creates and places the original collectible objects.
+        Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
+        Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
+        Item brassToken = new Item("Brass Token", "A square brass token etched with a small tower.");
+        gallery.PlaceItem(oldCoin);
+        gallery.PlaceItem(copperRing);
+        archive.PlaceItem(brassToken);
+
 		// Creates the player at the dungeon entrance.
 		Player player = new Player(entrance);
 
 		// Displays the game's introduction.
-		Console.WriteLine("Adventure Game — Movement Lab");
-		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {QUIT}.");
+		Console.WriteLine("Adventure Game — Inventory Lab");
+		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {INVENTORY}, {QUIT}.");
 
 		ShowRoom(player.CurrentRoom);
 
@@ -48,7 +59,7 @@ public class Program
 			// Handles empty input.
 			if (normalized.Length == 0)
 			{
-				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, or {QUIT}.");
+				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
@@ -114,8 +125,45 @@ public class Program
 				continue;
 			}
 
-			// Handles unrecognized commands.
-			Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, or {QUIT}.");
+			// Handles taking items, including multiword names.
+            if (command == TAKE)
+            {
+                if (words.Length < 2)
+                {
+                    Console.WriteLine($"Use {TAKE} followed by an item name.");
+                    continue;
+                }
+                string itemName = string.Join(" ", words, 1, words.Length - 1);
+                player.TryTake(itemName, out string message);
+                Console.WriteLine(message);
+                continue;
+            }
+            // Handles dropping items.
+            if (command == DROP)
+            {
+                if (words.Length < 2)
+                {
+                    Console.WriteLine($"Use {DROP} followed by an item name.");
+                    continue;
+                }
+                string itemName = string.Join(" ", words, 1, words.Length - 1);
+                player.TryDrop(itemName, out string message);
+                Console.WriteLine(message);
+                continue;
+            }
+            // Displays inventory only when no arguments are given.
+            if (command == INVENTORY)
+            {
+                if (words.Length != 1)
+                {
+                    Console.WriteLine($"{INVENTORY} takes no arguments.");
+                    continue;
+                }
+                ShowInventory(player);
+                continue;
+            }
+            // Handles unrecognized commands.
+			Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {INVENTORY}, or {QUIT}.");
 		}
 	}
 
@@ -134,6 +182,27 @@ public class Program
 		Console.WriteLine($"  {SOUTH}: {room.South?.Name ?? "(none)"}");
 		Console.WriteLine($"   {EAST}: {room.East?.Name ?? "(none)"}");
 		Console.WriteLine($"   {WEST}: {room.West?.Name ?? "(none)"}");
+        // Lists the items currently in the room.
+        if (room.Items.Count == 0)
+        {
+            Console.WriteLine("  Items: (none)");
+            return;
+        }
+        string itemList = string.Join(", ", room.Items.Select(item => item.Name));
+        Console.WriteLine($"  Items: {itemList}");
 	}
+    // Displays carried items and their descriptions.
+    public static void ShowInventory(Player player)
+    {
+        if (player.Inventory.Count == 0)
+        {
+            Console.WriteLine("Inventory: (empty)");
+            return;
+        }
+        Console.WriteLine("Inventory:");
+        foreach (Item item in player.Inventory)
+        {
+            Console.WriteLine($"  - {item.Name}: {item.Description}");
+        }
+    }
 }
-
