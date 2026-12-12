@@ -62,3 +62,21 @@
 | AGB-FR-002 | Room descriptions and visibility | PARTIAL |
 | AGB-NFR-006 | Grue encounter messages | IMPLEMENTED - UNVERIFIED |
 
+
+## Lesson 04 - Command Refactoring
+
+### Verification Results
+- Build: Successful.
+- Automated tests: 39 passed, 0 failed, 0 skipped.
+- Manual gameplay: Tested successfully.
+- Configuration: Release.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-002 | LookCommand | Manual LOOK | PARTIAL | Existing visibility preserved |
+| AGB-FR-003-004 | GoCommand | Movement tests | PARTIAL | Existing movement preserved |
+| AGB-FR-005-006 | Shared Grue enforcement | GrueCommandTests | PARTIAL | Lamp pending |
+| AGB-FR-008-011 | TakeCommand, DropCommand, InventoryCommand | Automated and manual tests | PARTIAL | Existing inventory behavior preserved |
+| AGB-NFR-006 | ICommand.DescribeInterruptedAttempt | CommandDispatchTests | VERIFIED | Polymorphic narration |
+| Lesson 04 | ICommand and five concrete commands | 39 automated tests passed | VERIFIED | Command refactoring completed |
+

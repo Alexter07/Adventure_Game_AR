@@ -1,0 +1,16 @@
+namespace AdventureGame;
+
+// Defines the contract shared by gameplay commands.
+public interface ICommand
+{
+	public const string LOOK = "LOOK";
+	public const string GO = "GO";
+	public const string TAKE = "TAKE";
+	public const string DROP = "DROP";
+	public const string INVENTORY = "INVENTORY";
+
+	string Verb { get; }
+	bool HasValidArguments(string[] words, out string message);
+	void Execute(Player player, string target);
+	string DescribeInterruptedAttempt();
+}
