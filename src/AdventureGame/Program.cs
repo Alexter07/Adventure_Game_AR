@@ -33,6 +33,8 @@ public class Program
 		gallery.Connect(NORTH, archive);
 		Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
 		gallery.Connect(EAST, storage);
+		// Workshop is initially disconnected.
+		Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
 
         // Creates and places the original collectible objects.
         Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
@@ -47,6 +49,9 @@ public class Program
 		Door ironDoor = new Door("Iron Door", ironKey);
 		archive.PlaceItem(ironKey);
 		gallery.AttachDoor(EAST, ironDoor);
+		// Place the mechanism that creates the new passage.
+		Lever lever = new Lever("Lever", storage, workshop, NORTH);
+		storage.PlaceLever(lever);
 
 		// Creates the player at the dungeon entrance.
 		Player player = new Player(entrance);
@@ -60,12 +65,13 @@ public class Program
 			new DropCommand(),
 			new InventoryCommand(),
 			new UseCommand(),
-			new OpenCommand()
+			new OpenCommand(),
+			new InteractCommand()
 		};
 
 		// Displays the game's introduction.
-		Console.WriteLine("Adventure Game — Doors and Keys Lab");
-		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INVENTORY}, {QUIT}.");
+		Console.WriteLine("Adventure Game — Levers and Passages");
+		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, {QUIT}.");
 
 		Program.ShowRoom(player);
 
@@ -77,7 +83,7 @@ public class Program
 
 			if (normalized.Length == 0)
 			{
-				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INVENTORY}, or {QUIT}.");
+				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
@@ -102,7 +108,7 @@ public class Program
 
 			if (selected is null)
 			{
-				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INVENTORY}, or {QUIT}.");
+				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
@@ -182,6 +188,13 @@ public class Program
 				Console.WriteLine($"  {direction} door: {door.Name} ({state})");
 			}
 		}
+		// Display mechanisms and their current state.
+		foreach (Lever lever in room.Levers)
+		{
+			string state = lever.IsActivated ? "activated" : "inactive";
+			Console.WriteLine($"  Mechanism: {lever.Name} ({state})");
+		}
+
 	}
     // Displays carried items and their descriptions.
     public static void ShowInventory(Player player)

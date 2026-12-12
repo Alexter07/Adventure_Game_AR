@@ -112,3 +112,20 @@
 | Lesson 06 | Door and OpenCommand | DoorTests and manual gameplay | VERIFIED | Locked doors require matching keys |
 | Lesson 06 | Shared door state | Movement and LOOK from both rooms | VERIFIED | Door remains open on both sides |
 
+
+## Lesson 07 - Levers and World-State
+
+### Verification Results
+- Build: Successful.
+- Automated tests: 65 passed, 0 failed, 0 skipped.
+- Manual gameplay: Passed.
+- Configuration: Release.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-001 | Room.Connect and Lever | LeverTests and manual movement | PARTIAL | Dynamic room connections |
+| AGB-FR-002 | ShowRoom mechanism display | Manual LOOK | PARTIAL | Lever state displayed |
+| AGB-FR-003-004 | Player.TryMove | Automated and manual tests | PARTIAL | New passage becomes accessible |
+| AGB-RULE-003 | Persistent world-state | Manual return to Storage | PARTIAL | Passage remains connected |
+| Lesson 07 | Lever and InteractCommand | LeverTests and manual gameplay | VERIFIED | Activation and repeated interaction work |
+
