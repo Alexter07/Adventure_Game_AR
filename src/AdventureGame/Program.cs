@@ -39,6 +39,8 @@ public class Program
         gallery.PlaceItem(oldCoin);
         gallery.PlaceItem(copperRing);
         archive.PlaceItem(brassToken);
+		Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp with a metal switch.");
+		gallery.PlaceItem(lamp);
 
 		// Creates the player at the dungeon entrance.
 		Player player = new Player(entrance);
@@ -50,14 +52,15 @@ public class Program
 			new LookCommand(),
 			new TakeCommand(),
 			new DropCommand(),
-			new InventoryCommand()
+			new InventoryCommand(),
+			new UseCommand()
 		};
 
 		// Displays the game's introduction.
-		Console.WriteLine("Adventure Game — Darkness and Grue Lab");
-		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {INVENTORY}, {QUIT}.");
+		Console.WriteLine("Adventure Game — Inheritance and Lamp Lab");
+		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {INVENTORY}, {QUIT}.");
 
-		ShowRoom(player.CurrentRoom);
+		Program.ShowRoom(player);
 
 		// Main game loop: repeats until the player quits.
 		while (true)
@@ -67,8 +70,7 @@ public class Program
 
 			if (normalized.Length == 0)
 			{
-				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-					$"{DROP} <item name>, {INVENTORY}, or {QUIT}.");
+				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
@@ -93,8 +95,7 @@ public class Program
 
 			if (selected is null)
 			{
-				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-					$"{DROP} <item name>, {INVENTORY}, or {QUIT}.");
+				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
@@ -105,13 +106,17 @@ public class Program
 			}
 
 			// Check the shared darkness rule before executing.
-			bool safeRetreat = verb == GO && target == player.ReturnDirection;
-
-			if (!player.CurrentRoom.IsLit && !safeRetreat)
+			if (!HasLight(player))
 			{
-				Console.WriteLine(selected.DescribeInterruptedAttempt());
-				Console.WriteLine("A Grue devours you. You have been defeated.");
-				break;
+				bool safeRetreat = verb == GO && target == player.ReturnDirection;
+				bool safeLampReactivation =	verb == USE && player.FindItem(target) is Lamp p_lamp && !p_lamp.IsOn;
+
+				if (!safeRetreat && !safeLampReactivation)
+				{
+					Console.WriteLine(selected.DescribeInterruptedAttempt());
+					Console.WriteLine("A Grue devours you. You have been defeated.");
+					break;
+				}
 			}
 
 			// Polymorphism: the selected object supplies its own execution.
@@ -126,28 +131,40 @@ public class Program
 		return input?.Trim().ToUpperInvariant() ?? QUIT;
 	}
 
-	// Displays the room's information and available exits.
-	public static void ShowRoom(Room room)
+	// Checks natural light and active lamps in inventory or the room.
+	public static bool HasLight(Player player)
 	{
-		// Hide the room without changing its contents.
-		if (!room.IsLit)
+		Room room = player.CurrentRoom;
+		return room.IsLit ||
+			player.Inventory.OfType<Lamp>().Any(lamp => lamp.IsOn) ||
+			room.Items.OfType<Lamp>().Any(lamp => lamp.IsOn);
+	}
+
+	// Displays the room's information and available exits.
+	public static void ShowRoom(Player player)
+	{
+		if (!HasLight(player))
 		{
 			Console.WriteLine("It is dark. You cannot see the room or its contents.");
 			return;
 		}
+
+		Room room = player.CurrentRoom;
 		Console.WriteLine($"{room.Name}: {room.Description}");
 		Console.WriteLine($"  {NORTH}: {room.North?.Name ?? "(none)"}");
 		Console.WriteLine($"  {SOUTH}: {room.South?.Name ?? "(none)"}");
 		Console.WriteLine($"   {EAST}: {room.East?.Name ?? "(none)"}");
 		Console.WriteLine($"   {WEST}: {room.West?.Name ?? "(none)"}");
-        // Lists the items currently in the room.
-        if (room.Items.Count == 0)
-        {
-            Console.WriteLine("  Items: (none)");
-            return;
-        }
-        string itemList = string.Join(", ", room.Items.Select(item => item.Name));
-        Console.WriteLine($"  Items: {itemList}");
+
+		if (room.Items.Count == 0)
+		{
+			Console.WriteLine("  Items: (none)");
+		}
+		else
+		{
+			string itemList = string.Join(", ", room.Items.Select(item => item.Name));
+			Console.WriteLine($"  Items: {itemList}");
+		}
 	}
     // Displays carried items and their descriptions.
     public static void ShowInventory(Player player)

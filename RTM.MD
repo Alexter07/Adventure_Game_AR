@@ -80,3 +80,19 @@
 | AGB-NFR-006 | ICommand.DescribeInterruptedAttempt | CommandDispatchTests | VERIFIED | Polymorphic narration |
 | Lesson 04 | ICommand and five concrete commands | 39 automated tests passed | VERIFIED | Command refactoring completed |
 
+
+## Lesson 05 - Lamp
+
+### Verification Results
+- Build: Successful.
+- Automated tests: 48 passed, 0 failed, 0 skipped.
+- Manual gameplay: Passed.
+- Configuration: Release.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-002 | ShowRoom and light detection | Manual LOOK | PARTIAL | Lamp visibility implemented |
+| AGB-FR-005 | Room and Lamp lighting | LampTests and manual gameplay | VERIFIED | Carried and dropped light |
+| AGB-FR-006 | Grue hazard and Lamp exceptions | Automated and manual tests | PARTIAL | Safe reactivation and retreat |
+| Lesson 05 | Lamp inheritance and UseCommand | 48 automated tests passed | VERIFIED | Lamp functionality implemented |
+

@@ -21,7 +21,7 @@ public class LookCommand : ICommand
 	// Delegates the normal action to the game objects.
 	public void Execute(Player player, string target)
 	{
-		Program.ShowRoom(player.CurrentRoom);
+		Program.ShowRoom(player);
 	}
 
 	// Describes the action interrupted by the Grue.
