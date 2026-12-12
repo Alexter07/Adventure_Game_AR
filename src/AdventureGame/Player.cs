@@ -12,6 +12,23 @@ public class Player
 	// Records the reverse of the last successful move.
 	public string? ReturnDirection { get; private set; }
 
+	// Health can only change through controlled operations.
+	public PlayerHealth Health { get; private set; } = PlayerHealth.Healthy;
+	public bool IsDefeated => Health == PlayerHealth.Defeated;
+
+	public void Defeat()
+	{
+		Health = PlayerHealth.Defeated;
+	}
+
+	public PlayerHealth ReceiveGoblinAttack()
+	{
+		Health = Health == PlayerHealth.Healthy
+			? PlayerHealth.Wounded
+			: PlayerHealth.Defeated;
+		return Health;
+	}
+
     // Stores carried item references.
     private readonly List<Item> _inventory = new List<Item>();
     public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
@@ -27,6 +44,12 @@ public class Player
 	// Returns true on success or false on failure.
 	public bool TryMove(string direction, out string message)
 	{
+		return TryMove(direction, out message, out _);
+	}
+
+	public bool TryMove(string direction, out string message, out bool fatalEncounter)
+	{
+		fatalEncounter = false;
 		if (direction != NORTH && direction != SOUTH && direction != EAST && direction != WEST)
 		{
 			message = $"Unknown direction {direction}. Choose {NORTH}, {SOUTH}, {EAST}, or {WEST}.";
@@ -41,12 +64,18 @@ public class Player
 			return false;
 		}
 
-		// Check the door before changing the player location.
 		Door? door = CurrentRoom.GetDoor(direction);
 
 		if (door is not null && !door.IsOpen)
 		{
 			message = $"The {door.Name} is closed. You cannot pass.";
+			return false;
+		}
+
+		Goblin? guard = CurrentRoom.FindGuard(direction);
+
+		if (guard is not null && guard.TryBlockPassage(this, direction, out message, out fatalEncounter))
+		{
 			return false;
 		}
 

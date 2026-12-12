@@ -129,3 +129,20 @@
 | AGB-RULE-003 | Persistent world-state | Manual return to Storage | PARTIAL | Passage remains connected |
 | Lesson 07 | Lever and InteractCommand | LeverTests and manual gameplay | VERIFIED | Activation and repeated interaction work |
 
+
+## Lesson 08 - Goblins
+
+### Verification Results
+- Build: Successful.
+- Automated tests: 76 passed, 0 failed, 0 skipped.
+- Manual gameplay: Passed.
+- Configuration: Release.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-002 | ShowRoom creature display | Manual LOOK | PARTIAL | Goblin displayed |
+| AGB-FR-003-004 | Player.TryMove | GoblinTests and manual gameplay | PARTIAL | Guarded movement blocked |
+| AGB-FR-024 | Player defeat and terminal handling | Automated and manual tests | PARTIAL | Goblin defeat terminates game |
+| Lesson 08 | Goblin and PlayerHealth | GoblinTests | VERIFIED | Health transitions and guarded passage |
+| Lesson 08 | Program terminal handling | Manual gameplay | VERIFIED | Game ends upon defeat |
+

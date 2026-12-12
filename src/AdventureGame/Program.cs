@@ -35,6 +35,7 @@ public class Program
 		gallery.Connect(EAST, storage);
 		// Workshop is initially disconnected.
 		Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
+		Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
 
         // Creates and places the original collectible objects.
         Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
@@ -52,6 +53,10 @@ public class Program
 		// Place the mechanism that creates the new passage.
 		Lever lever = new Lever("Lever", storage, workshop, NORTH);
 		storage.PlaceLever(lever);
+		// Connect the guarded passage before placing its guard.
+		workshop.Connect(EAST, innerHall);
+		Goblin goblin = new Goblin("Goblin", EAST);
+		workshop.PlaceGoblin(goblin);
 
 		// Creates the player at the dungeon entrance.
 		Player player = new Player(entrance);
@@ -70,7 +75,7 @@ public class Program
 		};
 
 		// Displays the game's introduction.
-		Console.WriteLine("Adventure Game — Levers and Passages");
+		Console.WriteLine("Adventure Game — The Goblin Encounter");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, {QUIT}.");
 
 		Program.ShowRoom(player);
@@ -118,22 +123,31 @@ public class Program
 				continue;
 			}
 
-			// Check the shared darkness rule before executing.
+			// Resolve darkness before commands, then check terminal health.
+			bool interrupted = false;
 			if (!HasLight(player))
 			{
 				bool safeRetreat = verb == GO && target == player.ReturnDirection;
-				bool safeLampReactivation =	verb == USE && player.FindItem(target) is Lamp p_lamp && !p_lamp.IsOn;
+				bool safeLampReactivation = verb == USE && player.FindItem(target) is Lamp p_lamp && !p_lamp.IsOn;
 
 				if (!safeRetreat && !safeLampReactivation)
 				{
 					Console.WriteLine(selected.DescribeInterruptedAttempt());
 					Console.WriteLine("A Grue devours you. You have been defeated.");
-					break;
+					player.Defeat();
+					interrupted = true;
 				}
 			}
 
-			// Polymorphism: the selected object supplies its own execution.
-			selected.Execute(player, target);
+			if (!interrupted)
+			{
+				selected.Execute(player, target);
+			}
+
+			if (player.IsDefeated)
+			{
+				break;
+			}
 		}
 	}
 
@@ -193,6 +207,10 @@ public class Program
 		{
 			string state = lever.IsActivated ? "activated" : "inactive";
 			Console.WriteLine($"  Mechanism: {lever.Name} ({state})");
+		}
+		foreach (Goblin goblin in room.Goblins)
+		{
+			Console.WriteLine($"  Creature: {goblin.Name}");
 		}
 
 	}
