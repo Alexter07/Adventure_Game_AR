@@ -44,3 +44,21 @@
 | AGB-NFR-002 | TryTake, TryDrop, console messages | Success and rejection scenarios | PARTIAL | Supported commands provide explanatory feedback. |
 | AGB-NFR-003 | Input and target checks, EOF handling | Inherited input tests; malformed-command scenarios | PARTIAL | Supported invalid commands and targets are handled. |
 
+
+## Lesson 03 - Darkness and Grue
+
+### Verification Results
+- Build: Successful.
+- Automated tests: Blocked by Windows Application Control (0x800711C7).
+- Manual gameplay: Blocked by the same error.
+- Debugger inspection: Pending.
+
+| Requirement | Implementation | Status |
+| --- | --- | --- |
+| AGB-FR-005 | Room lighting and visibility | PARTIAL |
+| AGB-FR-006 | Return direction and Grue hazard | PARTIAL |
+| AGB-FR-003-004 | Movement and retreat | PARTIAL |
+| AGB-FR-024 | Grue defeat | PARTIAL |
+| AGB-FR-002 | Room descriptions and visibility | PARTIAL |
+| AGB-NFR-006 | Grue encounter messages | IMPLEMENTED - UNVERIFIED |
+
