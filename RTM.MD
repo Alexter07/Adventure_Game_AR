@@ -198,3 +198,67 @@
 | AGB-FR-003-004 | Player.TryMove | Manual gameplay | VERIFIED | Closed door blocks movement |
 | AGB-RULE-003 | Shared Door instance | Manual round trip | VERIFIED | Door state persists on both sides |
 
+
+## Final GDD Requirements Traceability Matrix
+
+Reference: Adventure Game GDD v1.7.0.
+
+### Final Verification - December 12, 2026
+
+- GitHub default branch: lesson-10.
+- Fresh clone: Successful.
+- Restore: Successful (3.0 seconds).
+- Release build: Successful (6.5 seconds).
+- Automated tests: 98 passed, 0 failed, 0 skipped.
+- Complete victory sequence from fresh clone: Passed.
+- Release configuration used due to earlier Windows Application Control restrictions.
+
+| Requirement ID | Status | Evidence (Component, Artifact, Source File) | Notes |
+|---|---|---|---|
+| AGB-FR-001 | VERIFIED | Room.cs, Program.cs, RoomConnectionTests | Interconnected dungeon rooms |
+| AGB-FR-002 | VERIFIED | Program.cs, LookCommand.cs | Visible descriptions and contents |
+| AGB-FR-003 | VERIFIED | Player.cs, GoCommand.cs, PlayerTests | Movement and closed-door blocking |
+| AGB-FR-004 | VERIFIED | PlayerTests, DoorTests, GoblinTests | Invalid and blocked movement |
+| AGB-FR-005 | VERIFIED | Program.cs, DarknessStateTests, GrueCommandTests | Darkness and illumination |
+| AGB-FR-006 | VERIFIED | Program.cs, GrueCommandTests | Hazard precedence and safe exceptions |
+| AGB-FR-007 | VERIFIED | Lamp.cs, UseCommand.cs, GrueCommandTests | Lamp toggling and persistent illumination |
+| AGB-FR-008 | VERIFIED | Room.cs, ItemTests | Room item collections |
+| AGB-FR-009 | VERIFIED | Player.cs, TakeCommand.cs, TakeTests | Item collection |
+| AGB-FR-010 | VERIFIED | Player.cs, InventoryCommand.cs | Multiple carried items and inventory display |
+| AGB-FR-011 | VERIFIED | Player.cs, DropCommand.cs | Items returned to current room |
+| AGB-FR-012 | VERIFIED | UseCommand.cs, ItemUseTests | Carried item usage |
+| AGB-FR-013 | VERIFIED | Lamp.cs, Potion.cs, Weapon.cs, ItemUseTests | Distinct item effects |
+| AGB-FR-014 | VERIFIED | Program.cs, Door.cs, TreasureChest.cs | Locked and unlocked closed objects |
+| AGB-FR-015 | VERIFIED | DoorTests, TreasureChestTests, GrueCommandTests | Compatible keys and persistent ownership |
+| AGB-FR-016 | VERIFIED | IOpenable.cs, OpenCommand.cs | Opening and repeated opening |
+| AGB-FR-017 | VERIFIED | Lever.cs, InteractCommand.cs, LeverTests | Persistent passage activation |
+| AGB-FR-018 | VERIFIED | Room.cs, GoblinTests | Room creature management |
+| AGB-FR-019 | VERIFIED | Program.cs, Goblin.cs, GrueCommandTests | Distinct creature behavior |
+| AGB-FR-020 | VERIFIED | Player.cs, GoblinTests, ItemUseTests | Wounding, defeat and creature removal |
+| AGB-FR-021 | VERIFIED | TreasureChest.cs, Program.cs | Initially locked treasure chest |
+| AGB-FR-022 | VERIFIED | TreasureChestTests, GrueCommandTests | Treasure released after opening |
+| AGB-FR-023 | VERIFIED | Program.cs, fresh-clone gameplay | Obtaining treasure triggers victory |
+| AGB-FR-024 | VERIFIED | PlayerHealth.cs, GrueCommandTests, GoblinTests | Defeat terminates gameplay |
+| AGB-FR-025 | VERIFIED | Program.cs, manual QUIT | Voluntary termination |
+| AGB-RULE-001 | VERIFIED | Program.cs, Room.cs, Player.cs | Unique initial placement and item transfers |
+| AGB-RULE-002 | VERIFIED | Player.cs, TakeTests, manual DROP | Inventory transfers |
+| AGB-RULE-003 | VERIFIED | DoorTests, LeverTests, ItemUseTests | Persistent world state |
+| AGB-RULE-004 | VERIFIED | Item.cs, OpenCommand.cs, InteractCommand.cs | Unsupported actions rejected |
+| AGB-RULE-005 | VERIFIED | Lamp.cs, Potion.cs, Weapon.cs | Polymorphic behavior |
+| AGB-NFR-001 | VERIFIED | Program.cs, manual gameplay | Console interface |
+| AGB-NFR-002 | VERIFIED | Command implementations, manual gameplay | Explanatory feedback |
+| AGB-NFR-003 | VERIFIED | InputTests, CommandDispatchTests, GrueCommandTests | Input validation and safe rejection |
+| AGB-NFR-004 | PARTIAL | Automated tests and repeatable gameplay paths | Victory path verified; final demonstration recording pending |
+| AGB-NFR-005 | VERIFIED | README.MD, solution, fresh-clone verification | Restore, build, test and run successful in Release |
+| AGB-NFR-006 | VERIFIED | ICommand.cs, GrueCommandTests | Context-sensitive Grue narration |
+
+### Verification Notes
+
+Earlier Lesson 03 execution restrictions were overcome in later
+Release builds. The final automated suite passes, including the
+inherited darkness and Grue tests. The original Lesson 03 debugger
+inspection was not independently confirmed.
+
+The consolidated matrix records final verification status and
+supplements the historical lesson entries above.
+
