@@ -9,6 +9,8 @@ public class Player
 	// Stores the player's current location.
 	// Only the Player class can modify it directly.
 	public Room CurrentRoom { get; private set; }
+	// Records the reverse of the last successful move.
+	public string? ReturnDirection { get; private set; }
 
     // Stores carried item references.
     private readonly List<Item> _inventory = new List<Item>();
@@ -44,6 +46,7 @@ public class Player
 		}
 
 		// Updates the player's location after successful validation.
+		ReturnDirection = Room.GetReciprocalDirection(direction);
 		CurrentRoom = destination;
 		message = $"You move {direction} to {CurrentRoom.Name}.";
 		return true;

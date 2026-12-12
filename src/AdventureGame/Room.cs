@@ -26,11 +26,19 @@ public class Room
     public Room? West { get; private set; }
 
     // Constructor: initializes the room.
-    public Room(string name, string description)
-    {
-        Name = name;
-        Description = description;
-    }
+    public bool IsLit { get; }
+
+    public Room(string name, string description) : this(name, description, true)
+{
+
+}
+
+public Room(string name, string description, bool isLit)
+{
+	Name = name;
+	Description = description;
+	IsLit = isLit;
+}
 
     // Returns the neighboring room in the selected direction.
     public Room? GetNeighbor(string direction)
