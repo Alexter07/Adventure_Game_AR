@@ -3,7 +3,7 @@ using System;
 namespace AdventureGame;
 
 // Stores shared door state and checks the required key.
-public class Door
+public class Door : IOpenable
 {
 	private readonly Item? _requiredKey;
 
