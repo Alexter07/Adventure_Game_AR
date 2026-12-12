@@ -146,3 +146,21 @@
 | Lesson 08 | Goblin and PlayerHealth | GoblinTests | VERIFIED | Health transitions and guarded passage |
 | Lesson 08 | Program terminal handling | Manual gameplay | VERIFIED | Game ends upon defeat |
 
+
+## Lesson 09 - Potions and Weapons
+
+### Verification Results
+- Build: Successful.
+- Automated tests: 87 passed, 0 failed, 0 skipped.
+- Manual gameplay: Passed.
+- Configuration: Release.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-002 | ShowRoom | Manual LOOK | PARTIAL | Defeated creature removed |
+| AGB-FR-003-004 | Player.TryMove | Manual movement | PARTIAL | Passage accessible after combat |
+| Lesson 09 | Potion and Player | ItemUseTests and manual gameplay | VERIFIED | Healing and potion consumption |
+| Lesson 09 | Weapon and Goblin | ItemUseTests and manual gameplay | VERIFIED | Goblin defeated |
+| Lesson 09 | Item.TryUse and UseCommand | Automated and manual tests | VERIFIED | Polymorphic item behavior |
+| Lesson 09 | Inventory | Manual INVENTORY | VERIFIED | Consumed potion removed |
+

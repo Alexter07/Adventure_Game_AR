@@ -285,4 +285,10 @@ public Room(string name, string description, bool isLit)
 
 		return null;
 	}
+
+	// Remove the defeated creature from this room.
+	public bool RemoveGoblin(Goblin goblin)
+	{
+		return _goblins.Remove(goblin);
+	}
 }
