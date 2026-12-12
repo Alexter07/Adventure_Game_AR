@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using Xunit;
 
@@ -16,7 +16,7 @@ public class GrueCommandTests
 	{
 		TextReader originalInput = Console.In;
 		TextWriter originalOutput = Console.Out;
-		using StringReader input = new StringReader(string.Join(Environment.NewLine, commands));
+		using StringReader input = new StringReader(string.Join(Environment.NewLine, new[] { "OPEN WOODEN DOOR" }.Concat(commands)));
 		using StringWriter output = new StringWriter();
 
 		try
@@ -460,3 +460,4 @@ public class GrueCommandTests
 		Assert.Contains("You leave the dungeon.", malformed);
 	}
 }
+

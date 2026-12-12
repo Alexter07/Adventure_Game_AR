@@ -45,19 +45,24 @@ public class Program
 		innerHall.PlaceItem(chestKey);
 		innerHall.PlaceChest(chest);
 
-        // Creates and places the original collectible objects.
-        Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
-        Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
-        Item brassToken = new Item("Brass Token", "A square brass token etched with a small tower.");
-        gallery.PlaceItem(oldCoin);
-        gallery.PlaceItem(copperRing);
-        archive.PlaceItem(brassToken);
+		// Creates and places the original collectible objects.
+		Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
+		Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
+		Item brassToken = new Item("Brass Token", "A square brass token etched with a small tower.");
+		gallery.PlaceItem(oldCoin);
+		gallery.PlaceItem(copperRing);
+		archive.PlaceItem(brassToken);
 		Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp with a metal switch.");
 		gallery.PlaceItem(lamp);
 		Item ironKey = new Item("Iron Key", "A cold iron key with a square bow.");
 		Door ironDoor = new Door("Iron Door", ironKey);
 		archive.PlaceItem(ironKey);
 		gallery.AttachDoor(EAST, ironDoor);
+
+		// Creates a closed but unlocked door.
+		Door woodenDoor = new Door("Wooden Door");
+		entrance.AttachDoor(EAST, woodenDoor);
+
 		// Place the mechanism that creates the new passage.
 		Lever lever = new Lever("Lever", storage, workshop, NORTH);
 		storage.PlaceInteractable(lever);
@@ -69,7 +74,7 @@ public class Program
 		// Place specialized items before the encounter.
 		Weapon weapon = new Weapon("Weapon", "A balanced sword suited to fighting a Goblin.");
 		Potion potion = new Potion("Potion", "A small vial of restorative medicine.");
-		
+
 		storage.PlaceItem(weapon);
 		workshop.PlaceItem(potion);
 
@@ -243,20 +248,20 @@ public class Program
 			Console.WriteLine($"  Container: {chest.Name} ({state})");
 		}
 	}
-    // Displays carried items and their descriptions.
-    public static void ShowInventory(Player player)
-    {
-        if (player.Inventory.Count == 0)
-        {
-            Console.WriteLine("Inventory: (empty)");
-            return;
-        }
-        Console.WriteLine("Inventory:");
-        foreach (Item item in player.Inventory)
-        {
-            Console.WriteLine($"  - {item.Name}: {item.Description}");
-        }
-    }
+	// Displays carried items and their descriptions.
+	public static void ShowInventory(Player player)
+	{
+		if (player.Inventory.Count == 0)
+		{
+			Console.WriteLine("Inventory: (empty)");
+			return;
+		}
+		Console.WriteLine("Inventory:");
+		foreach (Item item in player.Inventory)
+		{
+			Console.WriteLine($"  - {item.Name}: {item.Description}");
+		}
+	}
 
 	// Searches the command collection by verb.
 	private static ICommand? FindCommand(string verb, IReadOnlyList<ICommand> commands)

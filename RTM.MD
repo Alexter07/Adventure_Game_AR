@@ -184,3 +184,17 @@
 | Lesson 10 | Program victory condition | Complete gameplay sequence | VERIFIED | Taking Treasure triggers victory |
 | Lesson 10 | Program terminal handling | Manual gameplay | VERIFIED | Game terminates after victory |
 
+
+## Final Baseline Door Correction
+
+- Build: Successful.
+- Automated tests: 98 passed, 0 failed, 0 skipped.
+- Manual verification: Passed.
+- Existing gameplay test setup updated to open the Wooden Door.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-014 | Program.cs and Door.cs | Automated tests and manual gameplay | VERIFIED | Initially locked Iron Door and initially unlocked closed Wooden Door |
+| AGB-FR-003-004 | Player.TryMove | Manual gameplay | VERIFIED | Closed door blocks movement |
+| AGB-RULE-003 | Shared Door instance | Manual round trip | VERIFIED | Door state persists on both sides |
+
