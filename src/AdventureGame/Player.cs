@@ -27,26 +27,38 @@ public class Player
 	// Returns true on success or false on failure.
 	public bool TryMove(string direction, out string message)
 	{
-		// Checks whether the direction is valid.
-		if (direction != NORTH && direction != SOUTH &&
-				direction != EAST && direction != WEST)
+		if (direction != NORTH && direction != SOUTH && direction != EAST && direction != WEST)
 		{
 			message = $"Unknown direction {direction}. Choose {NORTH}, {SOUTH}, {EAST}, or {WEST}.";
 			return false;
 		}
 
-		// Finds the room in the selected direction.
 		Room? destination = CurrentRoom.GetNeighbor(direction);
 
-		// Prevents movement if there is no exit.
 		if (destination is null)
 		{
 			message = $"There is no exit {direction} from {CurrentRoom.Name}.";
 			return false;
 		}
 
-		// Updates the player's location after successful validation.
-		ReturnDirection = Room.GetReciprocalDirection(direction);
+		// Check the door before changing the player location.
+		Door? door = CurrentRoom.GetDoor(direction);
+
+		if (door is not null && !door.IsOpen)
+		{
+			message = $"The {door.Name} is closed. You cannot pass.";
+			return false;
+		}
+
+		ReturnDirection = direction switch
+		{
+			NORTH => SOUTH,
+			SOUTH => NORTH,
+			EAST => WEST,
+			WEST => EAST,
+			_ => throw new InvalidOperationException("Unsupported movement direction.")
+		};
+
 		CurrentRoom = destination;
 		message = $"You move {direction} to {CurrentRoom.Name}.";
 		return true;

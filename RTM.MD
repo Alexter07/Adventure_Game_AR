@@ -96,3 +96,19 @@
 | AGB-FR-006 | Grue hazard and Lamp exceptions | Automated and manual tests | PARTIAL | Safe reactivation and retreat |
 | Lesson 05 | Lamp inheritance and UseCommand | 48 automated tests passed | VERIFIED | Lamp functionality implemented |
 
+
+## Lesson 06 - Doors, Keys and Locks
+
+### Verification Results
+- Build: Successful.
+- Automated tests: 57 passed, 0 failed, 0 skipped.
+- Manual gameplay: Passed.
+- Configuration: Release.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-002 | ShowRoom door descriptions | Manual LOOK | PARTIAL | Door states displayed |
+| AGB-FR-003-004 | Player.TryMove and Door | Automated and manual tests | PARTIAL | Closed passages block movement |
+| Lesson 06 | Door and OpenCommand | DoorTests and manual gameplay | VERIFIED | Locked doors require matching keys |
+| Lesson 06 | Shared door state | Movement and LOOK from both rooms | VERIFIED | Door remains open on both sides |
+

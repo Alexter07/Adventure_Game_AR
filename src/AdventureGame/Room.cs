@@ -15,6 +15,7 @@ public class Room
     public string Description { get; set; }
 
     // Stores item references and exposes a read-only view.
+    private readonly Dictionary<string, Door> _doors = new Dictionary<string, Door>();
     private readonly List<Item> _items = new List<Item>();
     public IReadOnlyList<Item> Items => _items.AsReadOnly();
 
@@ -141,4 +142,52 @@ public Room(string name, string description, bool isLit)
     {
         return _items.Find(item => string.Equals(item.Name, itemName, StringComparison.OrdinalIgnoreCase));
     }
+
+	// Associates a shared door with both sides of a passage.
+	public Door? GetDoor(string direction)
+	{
+		return _doors.TryGetValue(direction, out Door? door) ? door : null;
+	}
+
+	public Door? FindDoor(string doorName)
+	{
+		foreach (Door door in _doors.Values)
+		{
+			if (string.Equals(door.Name, doorName, StringComparison.OrdinalIgnoreCase))
+			{
+				return door;
+			}
+		}
+
+		return null;
+	}
+
+	public void AttachDoor(string direction, Door door)
+	{
+		ArgumentNullException.ThrowIfNull(door);
+
+		string opposite = direction switch
+		{
+			NORTH => SOUTH,
+			SOUTH => NORTH,
+			EAST => WEST,
+			WEST => EAST,
+			_ => throw new ArgumentException("Use a cardinal direction.", nameof(direction))
+		};
+
+		Room? neighbor = GetNeighbor(direction);
+
+		if (neighbor is null || !ReferenceEquals(neighbor.GetNeighbor(opposite), this))
+		{
+			throw new InvalidOperationException("Attach a door to an existing reciprocal passage.");
+		}
+
+		if (GetDoor(direction) is not null || neighbor.GetDoor(opposite) is not null)
+		{
+			throw new InvalidOperationException("This passage already has a door.");
+		}
+
+		_doors.Add(direction, door);
+		neighbor._doors.Add(opposite, door);
+	}
 }
